@@ -111,10 +111,21 @@ const experience = [
 ] as const;
 
 const skills = [
-  ["Languages", "Python, TypeScript, JavaScript, C++, SQL"],
+  ["Languages", "Python, TypeScript, JavaScript, Java, Swift, C++, SQL"],
   ["Backend + Data", "Node.js, FastAPI, Express, PostgreSQL, Redis, REST APIs"],
   ["AI + ML", "scikit-learn, Pandas, NumPy, RAG, LLM integration, forecasting"],
   ["Frontend + Cloud", "Next.js, React, Tailwind CSS, GitHub Actions, Vercel, Render, Neon"],
+] as const;
+
+const stack = [
+  "TypeScript",
+  "Python",
+  "React",
+  "Next.js",
+  "FastAPI",
+  "PostgreSQL",
+  "Swift",
+  "Java",
 ] as const;
 
 const external = {
@@ -122,6 +133,58 @@ const external = {
   github: "https://github.com/keshav-tyg",
   linkedin: "https://linkedin.com/in/keshav--tyagi",
 } as const;
+
+type RoomPoint = readonly [across: number, deep: number, up: number];
+
+/** Projects room coordinates (0–1 on each axis) onto the isometric drawing. */
+function roomPoints(points: readonly RoomPoint[]) {
+  return points
+    .map(([across, deep, up]) =>
+      `${150 + 140 * (across - deep)},${125 + 80 * (across + deep) - 115 * up}`)
+    .join(" ");
+}
+
+function boxFaces(x0: number, x1: number, y0: number, y1: number, top: number) {
+  return [
+    [[x0, y0, top], [x1, y0, top], [x1, y1, top], [x0, y1, top]],
+    [[x0, y1, top], [x1, y1, top], [x1, y1, 0], [x0, y1, 0]],
+    [[x1, y0, top], [x1, y1, top], [x1, y1, 0], [x1, y0, 0]],
+  ] satisfies RoomPoint[][];
+}
+
+const roomShell: RoomPoint[][] = [
+  [[0, 0, 0], [1, 0, 0], [1, 1, 0], [0, 1, 0]],
+  [[0, 0, 0], [0, 1, 0], [0, 1, 1], [0, 0, 1]],
+  [[0, 0, 0], [1, 0, 0], [1, 0, 1], [0, 0, 1]],
+];
+
+const roomDetails: RoomPoint[][] = [
+  [[0, 0.3, 0.4], [0, 0.7, 0.4], [0, 0.7, 0.8], [0, 0.3, 0.8]],
+  [[0.66, 0, 0], [0.88, 0, 0], [0.88, 0, 0.72], [0.66, 0, 0.72]],
+  ...boxFaces(0.12, 0.42, 0.05, 0.2, 0.3),
+  ...boxFaces(0.06, 0.6, 0.34, 0.8, 0.2),
+];
+
+const roomCorners: RoomPoint[] = [
+  [0, 0, 1], [1, 0, 1], [0, 1, 1], [1, 0, 0], [0, 1, 0], [1, 1, 0],
+];
+
+function RoomScan() {
+  return (
+    <svg className="hero-room" viewBox="0 0 300 295" aria-hidden="true">
+      {roomShell.map((face) => (
+        <polygon className="room-shell" points={roomPoints(face)} key={roomPoints(face)} />
+      ))}
+      {roomDetails.map((face) => (
+        <polygon points={roomPoints(face)} key={roomPoints(face)} />
+      ))}
+      {roomCorners.map((corner) => {
+        const [cx, cy] = roomPoints([corner]).split(",");
+        return <circle cx={cx} cy={cy} r="2.5" key={`${cx}-${cy}`} />;
+      })}
+    </svg>
+  );
+}
 
 function ExternalLink({
   href,
@@ -160,16 +223,16 @@ function SectionRail({
   return (
     <section
       id={id}
-      className={`content-section editorial-section ${className}`.trim()}
+      className={`content-section ${className}`.trim()}
       aria-labelledby={titleId}
     >
-      <p className="section-label">
-        {index} / {label}
-      </p>
-      <div className="section-content">
+      <div className="section-head">
         <h2 id={titleId}>{title}</h2>
-        {children}
+        <p className="section-label">
+          {index} / {label}
+        </p>
       </div>
+      <div className="section-content">{children}</div>
     </section>
   );
 }
@@ -196,7 +259,9 @@ export default function Home() {
       <main id="main-content" className="shell">
         <section id="top" className="hero" aria-labelledby="hero-title">
           <div className="hero-main">
-            <h1 id="hero-title">Software, data, and applied AI.</h1>
+            <h1 id="hero-title">Keshav Tyagi</h1>
+            <p className="hero-role">Computer science student at USF</p>
+            <p className="hero-tagline">Software, data, and applied AI.</p>
             <div className="hero-actions" role="group" aria-label="Profile links">
               <a className="hero-primary" href={external.email}>
                 Email me <span aria-hidden="true">↗</span>
@@ -205,7 +270,12 @@ export default function Home() {
               <ExternalLink href={external.linkedin} ariaLabel="LinkedIn profile">LinkedIn</ExternalLink>
             </div>
           </div>
+          <RoomScan />
         </section>
+
+        <ul className="stack-strip" aria-label="Core technologies">
+          {stack.map((item) => <li key={item}>{item}</li>)}
+        </ul>
 
         <SectionRail
           id="about"

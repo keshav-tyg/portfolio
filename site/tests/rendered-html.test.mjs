@@ -130,11 +130,14 @@ test("renders project screenshots from direct runtime-compatible asset URLs", as
   assert.doesNotMatch(pageSource, /from\s+["']next\/image["']/);
 });
 
-test("renders the approved Editorial Rail hierarchy", async () => {
+test("renders the approved page hierarchy", async () => {
   const response = await render();
   const html = await response.text();
 
-  assert.match(html, /<h1 id="hero-title">Software, data, and applied AI\.<\/h1>/);
+  assert.match(html, /<h1 id="hero-title">Keshav Tyagi<\/h1>/);
+  assert.match(html, /class="hero-role"[^>]*>Computer science student at USF</);
+  assert.match(html, /<svg[^>]*class="hero-room"[^>]*aria-hidden="true"/);
+  assert.match(html, /<ul[^>]*class="stack-strip"[^>]*aria-label="Core technologies"/);
   assert.match(html, /<h2 id="about-title"[^>]*>About me\.<\/h2>/);
   assert.doesNotMatch(html, /CS @ USF|Available 2026/);
   assert.doesNotMatch(html, /I’m Keshav, a third-year computer science student/);
@@ -159,7 +162,7 @@ test("removes disposable starter files and dependency", async () => {
 
 test("keeps the approved palette, responsive rules, and motion safeguards", async () => {
   const css = await readFile(new URL("../app/globals.css", import.meta.url), "utf8");
-  for (const token of ["#000000", "#edf6ff", "#b8c9d8", "#7891a7", "#56d2ff", "#19304b"]) {
+  for (const token of ["#000000", "#f2f2f2", "#b4b4b4", "#8a8a8a", "#56d2ff", "#1f1f1f"]) {
     assert.match(css.toLowerCase(), new RegExp(token));
   }
   assert.match(css, /@media\s*\(max-width:\s*760px\)/);
@@ -247,31 +250,25 @@ test("documents deployment and exposes accessible link contracts", async () => {
   assert.doesNotMatch(readme, /starter|loading skeleton/i);
 });
 
-test("implements the approved Editorial Rail visual system", async () => {
+test("implements the approved framed-column visual system", async () => {
   const css = await readFile(new URL("../app/globals.css", import.meta.url), "utf8");
 
-  for (const token of ["#000000", "#edf6ff", "#b8c9d8", "#7891a7", "#56d2ff"]) {
+  for (const token of ["#000000", "#f2f2f2", "#b4b4b4", "#8a8a8a", "#56d2ff"]) {
     assert.match(css.toLowerCase(), new RegExp(token));
   }
 
   assert.match(css, /(?:^|\n)body\s*\{[^}]*background:\s*var\(--background\);/s);
   assert.match(css, /--font-sans:\s*"Avenir Next",\s*Avenir,\s*Inter/);
-  assert.match(css, /\.shell\s*\{[^}]*width:\s*min\(1040px,\s*calc\(100%\s*-\s*72px\)\)/s);
-  assert.match(css, /\.hero,\s*\.editorial-section\s*\{[^}]*grid-template-columns:\s*180px\s+1fr/s);
-  assert.match(css, /\.hero-main\s*\{[^}]*grid-column:\s*2/s);
+  assert.match(css, /\.shell\s*\{[^}]*width:\s*min\(820px,\s*100%\)[^}]*border-inline:\s*1px/s);
   assert.match(css, /\.hero-main\s*\{[^}]*min-width:\s*0/s);
-  assert.match(
-    css,
-    /@media\s*\(max-width:\s*760px\)\s*\{[\s\S]*?\.hero-main\s*\{[^}]*grid-column:\s*1/s,
-  );
-  assert.match(css, /\.section-content\s*>\s*h2\s*\{[^}]*font-size:\s*42px/s);
-  assert.match(css, /\.about-copy\s*\{[^}]*max-width:\s*65ch[^}]*font-size:\s*17px/s);
+  assert.match(css, /\.section-head h2\s*\{[^}]*font-size:\s*28px/s);
+  assert.match(css, /\.about-copy\s*\{[^}]*max-width:\s*65ch[^}]*font-size:\s*16px/s);
   assert.match(css, /(?:^|\n)a:hover\s*\{\s*color:\s*var\(--foreground\);\s*\}/);
   assert.doesNotMatch(css, /(?:^|\n)a:hover\s*\{[^}]*color:\s*var\(--accent\)/s);
   assert.match(css, /\.work-note\s*\{[^}]*max-width:\s*60ch/s);
-  assert.match(css, /\.project\s*\{[^}]*grid-template-columns:\s*minmax\(0,\s*1\.05fr\)\s+minmax\(0,\s*\.95fr\)/s);
+  assert.match(css, /\.projects\s*\{[^}]*grid-template-columns:\s*repeat\(2,\s*minmax\(0,\s*1fr\)\)/s);
   assert.match(css, /\.project-copy\s*\{[^}]*max-width:\s*60ch/s);
-  assert.match(css, /\.hero-primary\s*\{[^}]*min-height:\s*44px[^}]*background:\s*var\(--accent\)/s);
+  assert.match(css, /\.hero-actions a,\s*\.contact-button\s*\{[^}]*border-radius:\s*999px/s);
   assert.match(css, /@media\s*\(max-width:\s*760px\)/);
   assert.doesNotMatch(
     css,
