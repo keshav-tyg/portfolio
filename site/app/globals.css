@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 :root {
-  --background: #020817;
+  --background: #000000;
   --panel: #071426;
   --panel-strong: #09192c;
   --foreground: #edf6ff;
@@ -20,11 +20,7 @@ body {
   margin: 0;
   min-height: 100vh;
   overflow-x: hidden;
-  background:
-    radial-gradient(circle at 76% -8%, rgba(32, 117, 179, .15), transparent 34rem),
-    linear-gradient(rgba(255, 255, 255, .012) 1px, transparent 1px),
-    var(--background);
-  background-size: auto, 100% 72px, auto;
+  background: var(--background);
   color: var(--foreground);
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;

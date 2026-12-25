@@ -159,7 +159,7 @@ test("removes disposable starter files and dependency", async () => {
 
 test("keeps the approved palette, responsive rules, and motion safeguards", async () => {
   const css = await readFile(new URL("../app/globals.css", import.meta.url), "utf8");
-  for (const token of ["#020817", "#edf6ff", "#b8c9d8", "#7891a7", "#56d2ff", "#19304b"]) {
+  for (const token of ["#000000", "#edf6ff", "#b8c9d8", "#7891a7", "#56d2ff", "#19304b"]) {
     assert.match(css.toLowerCase(), new RegExp(token));
   }
   assert.match(css, /@media\s*\(max-width:\s*760px\)/);
@@ -250,10 +250,11 @@ test("documents deployment and exposes accessible link contracts", async () => {
 test("implements the approved Editorial Rail visual system", async () => {
   const css = await readFile(new URL("../app/globals.css", import.meta.url), "utf8");
 
-  for (const token of ["#020817", "#edf6ff", "#b8c9d8", "#7891a7", "#56d2ff"]) {
+  for (const token of ["#000000", "#edf6ff", "#b8c9d8", "#7891a7", "#56d2ff"]) {
     assert.match(css.toLowerCase(), new RegExp(token));
   }
 
+  assert.match(css, /(?:^|\n)body\s*\{[^}]*background:\s*var\(--background\);/s);
   assert.match(css, /--font-sans:\s*"Avenir Next",\s*Avenir,\s*Inter/);
   assert.match(css, /\.shell\s*\{[^}]*width:\s*min\(1040px,\s*calc\(100%\s*-\s*72px\)\)/s);
   assert.match(css, /\.hero,\s*\.editorial-section\s*\{[^}]*grid-template-columns:\s*180px\s+1fr/s);
