@@ -93,12 +93,12 @@ const projects = [
 
 const experience = [
   {
-    dates: "Jun 2026 — Present",
+    dates: "Jun 2026 — Aug 2026",
     location: "Tampa, FL",
     organization: "USF Office of the Provost",
     role: "Student Assistant",
     description:
-      "Resolve 50+ weekly technical support requests across Simple Syllabus and LMS integrations, manage Jira intake, and document repeatable solutions.",
+      "Resolved 50+ weekly technical support requests across Simple Syllabus and LMS integrations, managed Jira intake, and documented repeatable solutions.",
   },
   {
     dates: "2022 — 2024",
