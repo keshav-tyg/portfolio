@@ -101,7 +101,7 @@ const experience = [
       "Resolved 50+ weekly technical support requests across Simple Syllabus and LMS integrations, managed Jira intake, and documented repeatable solutions.",
   },
   {
-    dates: "2022 — 2024",
+    dates: "2023 — 2024",
     location: "Riverview, FL",
     organization: "Family-Owned Business",
     role: "Import & Export Assistant",
