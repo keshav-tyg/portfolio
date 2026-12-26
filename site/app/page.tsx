@@ -8,13 +8,13 @@ const projects = [
       height: 712,
       alt: "WealthLens financial copilot landing page",
     },
-    tags: ["Next.js", "FastAPI", "PostgreSQL", "Redis", "Machine Learning"],
+    tags: ["Next.js", "TypeScript", "FastAPI", "PostgreSQL", "pgvector", "Claude", "OpenAI", "Plaid"],
     description:
       "An AI financial copilot that connects real bank data to cash-flow forecasts, anomaly detection, personalized summaries, and grounded financial guidance.",
     links: [
       {
         label: "Live site",
-        href: "https://fin-sight-frontend-blond.vercel.app/",
+        href: "https://wealthlensapp.vercel.app/",
         ariaLabel: "WealthLens live site",
       },
       {

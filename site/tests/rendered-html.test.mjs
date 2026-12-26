@@ -64,7 +64,7 @@ test("renders Keshav's portfolio content and verified links", async () => {
   assert.match(html, /mailto:keshavtyg@gmail\.com/);
   assert.match(html, /https:\/\/github\.com\/keshav-tyg/);
   assert.match(html, /https:\/\/linkedin\.com\/in\/keshav--tyagi/);
-  assert.match(html, /https:\/\/fin-sight-frontend-blond\.vercel\.app\//);
+  assert.match(html, /https:\/\/wealthlensapp\.vercel\.app\//);
   assert.match(html, /https:\/\/bay-guard-usf\.vercel\.app\//);
 
   const order = ["about", "work", "experience", "toolkit", "contact"].map(
